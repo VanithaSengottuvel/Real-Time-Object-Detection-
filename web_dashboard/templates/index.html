@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Defense Dashboard</title>
+
+    <style>
+        body { background:#0f172a; color:white; text-align:center; font-family:Arial; }
+        h1 { background:#1e293b; padding:15px; }
+        .video-box { border:5px solid #22c55e; display:inline-block; }
+        .alert-box { font-size:22px; color:red; margin-top:15px; }
+        .btn { padding:10px; background:#22c55e; border:none; cursor:pointer; }
+    </style>
+</head>
+
+<body>
+
+<h1>🛡️ Defense Dashboard</h1>
+
+<div class="video-box">
+    <img src="/video" width="800">
+</div>
+
+<div class="alert-box" id="alert">🚨 No Alerts</div>
+
+<br><br>
+<a href="/graph"><button class="btn">Generate Graph</button></a>
+
+<script>
+setInterval(() => {
+    fetch('/alert')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("alert").innerText = data.alert;
+    });
+}, 1000);
+</script>
+
+</body>
+</html>
